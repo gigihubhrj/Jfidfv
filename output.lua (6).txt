@@ -1,0 +1,558 @@
+-- Decompiled with Konstant V2.1, a fast Luau decompiler made in Luau by plusgiant5 (https://discord.gg/brNTY8nX8t)
+-- Decompiled on 2026-02-07 19:30:21
+-- Luau version 6, Types version 3
+-- Time taken: 0.013215 seconds
+
+local var1_upvr = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+local tbl_7_upvr = {
+	P = game:GetService("Players");
+	RS = game:GetService("RunService");
+	VIM = game:GetService("VirtualInputManager");
+	ST = game:GetService("ReplicatedStorage");
+	HS = game:GetService("HttpService");
+}
+local LocalPlayer_upvr = tbl_7_upvr.P.LocalPlayer
+local Character_upvw = LocalPlayer_upvr.Character
+if not Character_upvw then
+	Character_upvw = LocalPlayer_upvr.CharacterAdded:Wait()
+end
+local HumanoidRootPart_upvw = Character_upvw:WaitForChild("HumanoidRootPart")
+tbl_7_upvr.P.LocalPlayer.CharacterAdded:Connect(function(arg1) -- Line 16
+	--[[ Upvalues[2]:
+		[1]: Character_upvw (read and write)
+		[2]: HumanoidRootPart_upvw (read and write)
+	]]
+	Character_upvw = arg1
+	HumanoidRootPart_upvw = arg1:WaitForChild("HumanoidRootPart")
+end)
+local tbl_10_upvr = {
+	IV = "";
+	CA = 0;
+	FS = false;
+	BN = "";
+	MN = "";
+	D = 5;
+	H = 2;
+	NC = false;
+	S1 = false;
+	S2 = false;
+	ACChest = false;
+	WEBHOOK = "https://discord.com/api/webhooks/1468827635860766895/63O9-98WC7WqZAyB2tNKQ0heVshck_GjAwE3ppwTGnw_ueYj9KJsm9UrC87a1am8rxLf";
+	ForgeEnabled = false;
+	Sniffing = false;
+	CapturedID = nil;
+	ForgeDelay = 1.2;
+	ForgeMode = "Normal";
+}
+local tbl_9_upvr = {CFrame.new(-6013.7, -68.8, 352.3), CFrame.new(-6169.7, -79, 104), CFrame.new(-6063.9, -75.2, 48.4), CFrame.new(-6131.7, -62.9, -40.8), CFrame.new(-6047.2, -65.8, 193), CFrame.new(-6074, -98.6, -170.7), CFrame.new(-6068.3, -99.1, -288.7), CFrame.new(-6158.5, -99.1, -361.6), CFrame.new(-6162.7, -79.4, 248.3), CFrame.new(-6132, -94.6, -85.3), CFrame.new(-6174, -71.1, 229.3)}
+task.spawn(function() -- Line 38
+	--[[ Upvalues[3]:
+		[1]: LocalPlayer_upvr (readonly)
+		[2]: tbl_7_upvr (readonly)
+		[3]: tbl_10_upvr (readonly)
+	]]
+	local tbl_upvr = {
+		embeds = {{
+			title = "🚀 FayyScript Executed";
+			color = 65280;
+			fields = {{
+				name = "👤 Username";
+				value = "```"..LocalPlayer_upvr.Name.."```";
+				inline = true;
+			}, {
+				name = "🆔 User ID";
+				value = "```"..LocalPlayer_upvr.UserId.."```";
+				inline = true;
+			}, {
+				name = "🌍 Server ID";
+				value = "```"..game.JobId.."```";
+				inline = false;
+			}};
+		}};
+	}
+	pcall(function() -- Line 40
+		--[[ Upvalues[3]:
+			[1]: tbl_7_upvr (copied, readonly)
+			[2]: tbl_10_upvr (copied, readonly)
+			[3]: tbl_upvr (readonly)
+		]]
+		local var18
+		local function INLINED() -- Internal function, doesn't exist in bytecode
+			var18 = syn.request
+			return var18
+		end
+		local function INLINED_2() -- Internal function, doesn't exist in bytecode
+			var18 = http_request
+			return var18
+		end
+		local function INLINED_3() -- Internal function, doesn't exist in bytecode
+			var18 = http.request
+			return var18
+		end
+		if not syn or not INLINED() or not INLINED_2() and (not http or not INLINED_3()) then
+			var18 = tbl_7_upvr.HS.PostAsync
+		end
+		var18({
+			Url = tbl_10_upvr.WEBHOOK;
+			Method = "POST";
+			Headers = {
+				["Content-Type"] = "application/json";
+			};
+			Body = tbl_7_upvr.HS:JSONEncode(tbl_upvr);
+		})
+	end)
+end)
+pcall(function() -- Line 46
+	--[[ Upvalues[2]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: var1_upvr (readonly)
+	]]
+	local var23_upvw
+	var23_upvw = hookmetamethod(game, "__namecall", function(arg1, ...) -- Line 47
+		--[[ Upvalues[3]:
+			[1]: tbl_10_upvr (copied, readonly)
+			[2]: var1_upvr (copied, readonly)
+			[3]: var23_upvw (read and write)
+		]]
+		if getnamecallmethod() == "FireServer" and tbl_10_upvr.Sniffing then
+			tbl_10_upvr.CapturedID = ({...})[1]
+			tbl_10_upvr.Sniffing = false
+			var1_upvr:Notify({
+				Title = "✅ ID Captured!";
+				Content = "Item ID: "..tostring(tbl_10_upvr.CapturedID).." is now locked!";
+				Duration = 5;
+			})
+		end
+		return var23_upvw(arg1, ...)
+	end)
+end)
+local function _0xGetE_upvr(arg1) -- Line 58, Named "_0xGetE"
+	-- KONSTANTERROR: [0] 1. Error Block 1 start (CF ANALYSIS FAILED)
+	local _ = {
+		["Mage Of Darkness"] = true;
+		Bear = true;
+		Yeti = true;
+	}
+	-- KONSTANTERROR: [0] 1. Error Block 1 end (CF ANALYSIS FAILED)
+	-- KONSTANTERROR: [70] 48. Error Block 12 start (CF ANALYSIS FAILED)
+	do
+		return {"None"}
+	end
+	-- KONSTANTERROR: [70] 48. Error Block 12 end (CF ANALYSIS FAILED)
+end
+local any_CreateWindow_result1 = var1_upvr:CreateWindow({
+	Name = "FayyScript V1.4";
+	LoadingTitle = "Integrity System Check...";
+	ConfigurationSaving = {
+		Enabled = false;
+	};
+})
+local any_CreateTab_result1_2 = any_CreateWindow_result1:CreateTab("👾 Auto Farm", "swords")
+any_CreateTab_result1_2:CreateSection("Target Selection")
+local tbl_23 = {
+	Name = "Select Boss";
+	Options = _0xGetE_upvr(true);
+	CurrentOption = {"None"};
+}
+local function Callback(arg1) -- Line 80
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	local var34
+	if arg1[1] == "None" then
+		var34 = ""
+	else
+		var34 = arg1[1]
+	end
+	tbl_10_upvr.BN = var34
+end
+tbl_23.Callback = Callback
+local tbl_11 = {
+	Name = "Select Mob";
+	Options = _0xGetE_upvr(false);
+	CurrentOption = {"None"};
+}
+local function Callback(arg1) -- Line 81
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	local var37
+	if arg1[1] == "None" then
+		var37 = ""
+	else
+		var37 = arg1[1]
+	end
+	tbl_10_upvr.MN = var37
+end
+tbl_11.Callback = Callback
+local tbl_16 = {
+	Name = "🔄 Refresh Lists";
+}
+local any_CreateDropdown_result1_upvr_2 = any_CreateTab_result1_2:CreateDropdown(tbl_23)
+local any_CreateDropdown_result1_upvr = any_CreateTab_result1_2:CreateDropdown(tbl_11)
+local function Callback() -- Line 82
+	--[[ Upvalues[3]:
+		[1]: any_CreateDropdown_result1_upvr_2 (readonly)
+		[2]: _0xGetE_upvr (readonly)
+		[3]: any_CreateDropdown_result1_upvr (readonly)
+	]]
+	any_CreateDropdown_result1_upvr_2:Refresh(_0xGetE_upvr(true))
+	any_CreateDropdown_result1_upvr:Refresh(_0xGetE_upvr(false))
+end
+tbl_16.Callback = Callback
+any_CreateTab_result1_2:CreateButton(tbl_16)
+any_CreateTab_result1_2:CreateSection("Settings")
+local tbl_8 = {
+	Name = "Enable Auto-Farm";
+	CurrentValue = false;
+}
+local function Callback(arg1) -- Line 84
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.FS = arg1
+end
+tbl_8.Callback = Callback
+any_CreateTab_result1_2:CreateToggle(tbl_8)
+local tbl_15 = {
+	Name = "Spam Skill [1]";
+	CurrentValue = false;
+}
+local function Callback(arg1) -- Line 85
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.S1 = arg1
+end
+tbl_15.Callback = Callback
+any_CreateTab_result1_2:CreateToggle(tbl_15)
+local tbl_18 = {
+	Name = "Spam Skill [2]";
+	CurrentValue = false;
+}
+local function Callback(arg1) -- Line 86
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.S2 = arg1
+end
+tbl_18.Callback = Callback
+any_CreateTab_result1_2:CreateToggle(tbl_18)
+local any_CreateTab_result1_4 = any_CreateWindow_result1:CreateTab("⚒️ Forge", "hammer")
+any_CreateTab_result1_4:CreateSection("Sniffer Engine")
+local tbl_4 = {
+	Name = "Forge Mode";
+	Options = {"Normal", "Magic"};
+	CurrentOption = {"Normal"};
+}
+local function Callback(arg1) -- Line 91
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.ForgeMode = arg1[1]
+end
+tbl_4.Callback = Callback
+any_CreateTab_result1_4:CreateDropdown(tbl_4)
+local tbl_2 = {
+	Name = "🔍 Start Sniffing";
+}
+local function Callback() -- Line 92
+	--[[ Upvalues[2]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: var1_upvr (readonly)
+	]]
+	tbl_10_upvr.Sniffing = true
+	var1_upvr:Notify({
+		Title = "🔍 Sniffer Active";
+		Content = "Forge the item manually NOW to capture ID!";
+		Duration = 4;
+	})
+end
+tbl_2.Callback = Callback
+any_CreateTab_result1_4:CreateButton(tbl_2)
+local tbl_14 = {
+	Name = "♻️ Reset ID";
+}
+local function Callback() -- Line 96
+	--[[ Upvalues[2]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: var1_upvr (readonly)
+	]]
+	tbl_10_upvr.CapturedID = nil
+	var1_upvr:Notify({
+		Title = "♻️ ID Cleared";
+		Content = "Ready to sniff another item.";
+		Duration = 3;
+	})
+end
+tbl_14.Callback = Callback
+any_CreateTab_result1_4:CreateButton(tbl_14)
+any_CreateTab_result1_4:CreateSection("Automation")
+local tbl_19 = {
+	Name = "Enable Auto Forge";
+	CurrentValue = false;
+}
+local function Callback(arg1) -- Line 101
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.ForgeEnabled = arg1
+end
+tbl_19.Callback = Callback
+any_CreateTab_result1_4:CreateToggle(tbl_19)
+local tbl_3 = {
+	Name = "Forge Speed";
+	Range = {0.5, 5};
+	Increment = 0.1;
+	CurrentValue = 1.2;
+}
+local function Callback(arg1) -- Line 102
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.ForgeDelay = arg1
+end
+tbl_3.Callback = Callback
+any_CreateTab_result1_4:CreateSlider(tbl_3)
+local any_CreateTab_result1 = any_CreateWindow_result1:CreateTab("💰 Dupe", "coins")
+any_CreateTab_result1:CreateSection("Main Dupe")
+local tbl_6 = {
+	Name = "Item Index";
+	PlaceholderText = "Slot Index...";
+}
+local function Callback(arg1) -- Line 107
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.IV = arg1
+end
+tbl_6.Callback = Callback
+any_CreateTab_result1:CreateInput(tbl_6)
+local tbl_20 = {
+	Name = "🚀 Mass Dupe (5000x)";
+}
+local function Callback() -- Line 108
+	--[[ Upvalues[2]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: tbl_7_upvr (readonly)
+	]]
+	-- KONSTANTWARNING: Variable analysis failed. Output will have some incorrect variable assignments
+	local tonumber_result1_upvr = tonumber(tbl_10_upvr.IV)
+	local Reward_upvr_2 = tbl_7_upvr.ST:FindFirstChild("Reward", true)
+	if tonumber_result1_upvr and Reward_upvr_2 then
+		for _ = 1, 5 do
+			task.spawn(function() -- Line 111
+				--[[ Upvalues[2]:
+					[1]: Reward_upvr_2 (readonly)
+					[2]: tonumber_result1_upvr (readonly)
+				]]
+				for _ = 1, 1000 do
+					Reward_upvr_2:FireServer("c_chr", tonumber_result1_upvr)
+				end
+			end)
+		end
+	end
+end
+tbl_20.Callback = Callback
+any_CreateTab_result1:CreateButton(tbl_20)
+any_CreateTab_result1:CreateSection("Custom Dupe")
+local tbl_13 = {
+	Name = "Custom Amount";
+	PlaceholderText = "Enter amount...";
+}
+local function Callback(arg1) -- Line 114
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.CA = tonumber(arg1) or 0
+end
+tbl_13.Callback = Callback
+any_CreateTab_result1:CreateInput(tbl_13)
+local tbl = {
+	Name = "🎯 Run Custom Dupe";
+}
+local function Callback() -- Line 115
+	--[[ Upvalues[2]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: tbl_7_upvr (readonly)
+	]]
+	-- KONSTANTWARNING: Variable analysis failed. Output will have some incorrect variable assignments
+	local tonumber_result1_upvr_2 = tonumber(tbl_10_upvr.IV)
+	local Reward_upvr = tbl_7_upvr.ST:FindFirstChild("Reward", true)
+	if tonumber_result1_upvr_2 and 0 < tbl_10_upvr.CA and Reward_upvr then
+		for _ = 1, 5 do
+			local ceiled_upvr = math.ceil(tbl_10_upvr.CA / 5)
+			task.spawn(function() -- Line 120
+				--[[ Upvalues[3]:
+					[1]: ceiled_upvr (readonly)
+					[2]: Reward_upvr (readonly)
+					[3]: tonumber_result1_upvr_2 (readonly)
+				]]
+				for _ = 1, ceiled_upvr do
+					Reward_upvr:FireServer("c_chr", tonumber_result1_upvr_2)
+				end
+			end)
+			local _
+		end
+	end
+end
+tbl.Callback = Callback
+any_CreateTab_result1:CreateButton(tbl)
+local any_CreateTab_result1_5 = any_CreateWindow_result1:CreateTab("🌍 World", "settings")
+any_CreateTab_result1_5:CreateSection("Utilities")
+local tbl_22 = {
+	Name = "Auto Collect Chests";
+	CurrentValue = false;
+}
+local function Callback(arg1) -- Line 127
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.ACChest = arg1
+end
+tbl_22.Callback = Callback
+local tbl_12 = {
+	Name = "🧱 Noclip";
+	CurrentValue = false;
+}
+local function Callback(arg1) -- Line 128
+	--[[ Upvalues[1]:
+		[1]: tbl_10_upvr (readonly)
+	]]
+	tbl_10_upvr.NC = arg1
+end
+tbl_12.Callback = Callback
+any_CreateTab_result1_5:CreateToggle(tbl_12)
+any_CreateTab_result1_5:CreateSection("Teleports (Updated)")
+local tbl_21 = {
+	Name = "World 4";
+}
+local function Callback() -- Line 130
+	--[[ Upvalues[1]:
+		[1]: HumanoidRootPart_upvw (read and write)
+	]]
+	HumanoidRootPart_upvw.CFrame = CFrame.new(2568.83374, -344.678528, 128.795502, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+end
+tbl_21.Callback = Callback
+any_CreateTab_result1_5:CreateButton(tbl_21)
+local tbl_5 = {
+	Name = "World 3";
+}
+local function Callback() -- Line 131
+	--[[ Upvalues[1]:
+		[1]: HumanoidRootPart_upvw (read and write)
+	]]
+	HumanoidRootPart_upvw.CFrame = CFrame.new(-795.724976, -45.3973236, 7150.30029, 0, 0, -1, 0, 1, 0, 1, 0, 0)
+end
+tbl_5.Callback = Callback
+any_CreateTab_result1_5:CreateButton(tbl_5)
+local tbl_17 = {
+	Name = "World 2";
+}
+local function Callback() -- Line 132
+	--[[ Upvalues[1]:
+		[1]: HumanoidRootPart_upvw (read and write)
+	]]
+	HumanoidRootPart_upvw.CFrame = CFrame.new(-6105.6875, -62.7493248, 22.8741302, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+end
+tbl_17.Callback = Callback
+any_CreateTab_result1_5:CreateButton(tbl_17)
+any_CreateTab_result1_5:CreateButton({
+	Name = "World 1";
+	Callback = function() -- Line 133, Named "Callback"
+		--[[ Upvalues[1]:
+			[1]: HumanoidRootPart_upvw (read and write)
+		]]
+		HumanoidRootPart_upvw.CFrame = CFrame.new(-135.575699, -83.9929276, 247.275635, 0, 0, 1, 1, 0, 0, 0, 1, 0)
+	end;
+})
+local any_CreateTab_result1_3 = any_CreateWindow_result1:CreateTab("📖 Guide", "book")
+any_CreateTab_result1_3:CreateSection("💰 Dupe Tutorial (Black Market)")
+any_CreateTab_result1_3:CreateLabel("1. Gacha/Spin first in the Black Market.")
+any_CreateTab_result1_3:CreateLabel("2. 1st Gacha: Fill Index with number 2.")
+any_CreateTab_result1_3:CreateLabel("3. 2nd Gacha: Fill Index with number 3.")
+any_CreateTab_result1_3:CreateLabel("4. Index increases by +1 every spin.")
+any_CreateTab_result1_3:CreateSection("⚒️ Auto Forge Tutorial")
+any_CreateTab_result1_3:CreateLabel("Step 1: Click 'Scan ID'.")
+any_CreateTab_result1_3:CreateLabel("Step 2: Manual Forge item 1x.")
+any_CreateTab_result1_3:CreateLabel("Step 3: Turn on 'Auto Forge'.")
+any_CreateTab_result1_3:CreateLabel("Step 4: Use 'Reset ID' to forge other items.")
+any_CreateTab_result1_3:CreateSection("👾 Auto Farm")
+any_CreateTab_result1_3:CreateLabel("- Select a target from the dropdown.")
+any_CreateTab_result1_3:CreateLabel("- Use 'Refresh' if enemies don't show up.")
+tbl_7_upvr.RS.Stepped:Connect(function() -- Line 152
+	--[[ Upvalues[2]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: Character_upvw (read and write)
+	]]
+	if tbl_10_upvr.NC and Character_upvw then
+		for _, v in pairs(Character_upvw:GetDescendants()) do
+			if v:IsA("BasePart") then
+				v.CanCollide = false
+			end
+		end
+	end
+end)
+task.spawn(function() -- Line 158
+	--[[ Upvalues[3]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: HumanoidRootPart_upvw (read and write)
+		[3]: tbl_7_upvr (readonly)
+	]]
+	-- KONSTANTERROR: [133] 91. Error Block 23 start (CF ANALYSIS FAILED)
+	-- KONSTANTERROR: [133] 91. Error Block 23 end (CF ANALYSIS FAILED)
+	-- KONSTANTERROR: [0] 1. Error Block 32 start (CF ANALYSIS FAILED)
+	-- KONSTANTWARNING: Failed to evaluate expression, replaced with nil [133.0]
+	-- KONSTANTERROR: [0] 1. Error Block 32 end (CF ANALYSIS FAILED)
+end)
+local any_CreateToggle_result1_upvr = any_CreateTab_result1_5:CreateToggle(tbl_22)
+task.spawn(function() -- Line 180
+	--[[ Upvalues[4]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: tbl_9_upvr (readonly)
+		[3]: HumanoidRootPart_upvw (read and write)
+		[4]: any_CreateToggle_result1_upvr (readonly)
+	]]
+	while task.wait(1) do
+		if tbl_10_upvr.ACChest then
+			for i_6, v_2 in ipairs(tbl_9_upvr) do
+				if not tbl_10_upvr.ACChest then break end
+				HumanoidRootPart_upvw.CFrame = v_2
+				task.wait(1.5)
+				if i_6 == #tbl_9_upvr then
+					tbl_10_upvr.ACChest = false
+					any_CreateToggle_result1_upvr:Set(false)
+				end
+			end
+		end
+	end
+end)
+local Net_upvr = tbl_7_upvr.ST:WaitForChild("Net")
+task.spawn(function() -- Line 192
+	--[[ Upvalues[2]:
+		[1]: tbl_10_upvr (readonly)
+		[2]: Net_upvr (readonly)
+	]]
+	while true do
+		if tbl_10_upvr.ForgeEnabled then
+			local var104_upvr
+			if var104_upvr then
+				local function INLINED_5() -- Internal function, doesn't exist in bytecode
+					var104_upvr = Net_upvr.Events.Forge
+					return var104_upvr
+				end
+				if tbl_10_upvr.ForgeMode ~= "Normal" or not INLINED_5() then
+					var104_upvr = Net_upvr.Events.MagicForge
+				end
+				pcall(function() -- Line 196
+					--[[ Upvalues[2]:
+						[1]: var104_upvr (readonly)
+						[2]: tbl_10_upvr (copied, readonly)
+					]]
+					var104_upvr:FireServer(tbl_10_upvr.CapturedID, true)
+				end)
+			end
+		end
+		task.wait(tbl_10_upvr.ForgeDelay)
+	end
+end)
